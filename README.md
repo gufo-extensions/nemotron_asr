@@ -5,7 +5,7 @@ A community [Gufo](https://github.com/gufo-org/gufo) extension for
 NVIDIA's multilingual streaming speech recognition model, on AMD Strix Halo
 (`gfx1151`).
 
-> **Status:** 0.2.0 builds against Gufo 0.35.0 (extension API 0.3.4 or
+> **Status:** 0.3.0 builds against Gufo 0.36.0 (extension API 0.3.22 or
 > later).
 > Transcription runs through `gufo serve asr`, for uploads and live over
 > the realtime WebSocket, and matches the reference implementation's
@@ -65,7 +65,8 @@ curl -s localhost:8080/v1/audio/transcriptions -F file=@talk.wav -F language=de
   resampled to 16 kHz. They are transcribed at the widest lookahead
   (1.12 s), the most accurate, in passes of up to 16 chunks. Gufo accepts
   request bodies up to 8 MiB by default, about 4.4 minutes of 16 kHz mono
-  WAV; raise `--max-request-bytes` for longer recordings.
+  WAV; raise `--max-request-bytes` for longer recordings. An upload that
+  doesn't decode as one of these is answered with `400 invalid_audio_input`.
 - `stream=true` sends the text pass by pass (about 4.5 s of audio each).
 - Live transcription (`GET /v1/realtime?intent=transcription`, and
   `gufo transcribe --live`) sends text every 0.56 s (lookahead 6) while
@@ -92,9 +93,9 @@ curl -s localhost:8080/v1/audio/transcriptions -F file=@talk.wav -F language=de
 
 ## Build with Gufo
 
-The extension needs extension API 0.3.4 or later (Gufo 0.35.0 or a later
-0.3 release);
-`flake.nix` pins the revision it was built and tested with.
+The extension needs extension API 0.3.22 or later (Gufo 0.36.0 or a later
+0.3 release; 0.2.0 builds against Gufo 0.35.0); `flake.nix` pins the revision
+it was built and tested with.
 
 ```sh
 git clone https://github.com/gufo-org/gufo

@@ -8,7 +8,8 @@ suite. Measured November 13, 2026, with extension 0.1.1 on Gufo 0.34.0
 0.2.0 keeps), and so does the functional ASR suite with 0.2.0 (November
 18). Live transcription of the English test clip at lookaheads 0, 3, 6 and
 13 (`--live-lookahead`) gives the upload's text; at 0 the final period is
-missing.
+missing. On Gufo 0.36.0 (`4a7d8c6d`, November 24) the 7 tests and the
+functional ASR suite pass with 0.3.0.
 
 ## Against the reference implementation
 
@@ -75,7 +76,10 @@ Gufo's `tests/functional/model_services.py asr` passes all checks with a
 release build: readiness, English transcription, formats and repeated
 requests, streamed text equal to the buffered text, silence, concurrent
 speech and silence, ignored unknown fields, rejections and recovery, stream
-cancellation and the server observing it.
+cancellation and the server observing it. Since Gufo 0.36.0 the suite also
+checks that an MP3 upload gives the WAV's text and that an upload that is no
+audio is rejected with `400 invalid_audio_input`, which the runner reports
+through `TranscriptionResult::invalid_audio` (extension API 0.3.22).
 
 ## Reproduce
 

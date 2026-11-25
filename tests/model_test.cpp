@@ -176,6 +176,16 @@ void TestRunner(const std::string& root) {
   bad.language = std::string("xx");
   Expect(!runner->Transcribe(bad, {}, &result, &error),
          "unknown language fails");
+  Expect(!result.invalid_audio, "a bad language is not invalid audio");
+
+  // An upload that is no audio at all is the client's error (HTTP 400).
+  const std::string not_audio = "not a WAV";
+  gufo::ext::TranscriptionRequest broken;
+  broken.wav = std::span<const std::byte>(
+      reinterpret_cast<const std::byte*>(not_audio.data()), not_audio.size());
+  Expect(!runner->Transcribe(broken, {}, &result, &error),
+         "undecodable upload fails");
+  Expect(result.invalid_audio, "undecodable upload is invalid audio: " + error);
 
   gufo::ext::TranscriptionRequest cancelled;
   cancelled.pcm16k = english;

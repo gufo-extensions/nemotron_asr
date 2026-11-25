@@ -159,9 +159,17 @@ public:
         limits.formats = core::AudioFormats::kAll;
         limits.max_seconds = kMaxSeconds;
         limits.downmix_mono = true;
-        core::DecodedAudio audio = core::DecodeAudio(request.wav, limits, [&] {
-          return is_cancelled && is_cancelled();
-        });
+        core::DecodedAudio audio;
+        try {
+          audio = core::DecodeAudio(request.wav, limits, [&] {
+            return is_cancelled && is_cancelled();
+          });
+        } catch (const core::AudioError& failure) {
+          // The upload, not the model, is at fault: Gufo answers 400.
+          result->invalid_audio =
+              failure.status() != core::AudioStatus::kStopped;
+          throw;
+        }
         rate = audio.sample_rate;
         samples = std::move(audio.samples);
       } else {
