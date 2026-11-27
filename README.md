@@ -5,7 +5,7 @@ A community [Gufo](https://github.com/gufo-org/gufo) extension for
 NVIDIA's multilingual streaming speech recognition model, on AMD Strix Halo
 (`gfx1151`).
 
-> **Status:** 0.3.0 builds against Gufo 0.36.0 (extension API 0.3.22 or
+> **Status:** 0.3.1 builds against Gufo 0.37.0 (extension API 0.3.22 or
 > later).
 > Transcription runs through `gufo serve asr`, for uploads and live over
 > the realtime WebSocket, and matches the reference implementation's

@@ -9,7 +9,8 @@ suite. Measured November 13, 2026, with extension 0.1.1 on Gufo 0.34.0
 18). Live transcription of the English test clip at lookaheads 0, 3, 6 and
 13 (`--live-lookahead`) gives the upload's text; at 0 the final period is
 missing. On Gufo 0.36.0 (`4a7d8c6d`, November 24) the 7 tests and the
-functional ASR suite pass with 0.3.0.
+functional ASR suite pass with 0.3.0, and on Gufo 0.37.0 (`684b716a`,
+November 26) with 0.3.1, the same code.
 
 ## Against the reference implementation
 

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "nemotron_asr",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "api_version": ">= 0.3.22",
   "depends": [],
   "platforms": ["linux"],
